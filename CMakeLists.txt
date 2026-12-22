@@ -17,6 +17,9 @@ set(PSXRECOMP_ROOT "${CMAKE_CURRENT_SOURCE_DIR}/psxrecomp-v4" CACHE PATH
 include("${PSXRECOMP_ROOT}/runtime/runtime.cmake")
 include("${CMAKE_CURRENT_SOURCE_DIR}/cmake/tomba2_macos.cmake")
 
+# Native decompression core (Rust-built shared library) used by the mario mod plugin.
+add_subdirectory("${CMAKE_CURRENT_SOURCE_DIR}/deps/recomp-compression-core")
+
 # Split-TU build: the recompiler writes the recompiled game as N
 # SCUS_944.54_full_NN.c shards (plus a shared SCUS_944.54_decls.h) instead of
 # one monolithic SCUS_944.54_full.c, so every shard compiles as its own
@@ -118,6 +121,7 @@ psxrecomp_add_runtime_target(psx-runtime
     DEFAULT_GAME_CONFIG_PATH "${TOMBA2_RUNTIME_CONFIG}"
     LAUNCHER_BOXART "${CMAKE_SOURCE_DIR}/recomp/launcher/boxart.tga"
 )
+target_link_libraries(psx-runtime PRIVATE recomp-compression::core)
 
 # Distinct process name (see comment above).
 set_target_properties(psx-runtime PROPERTIES OUTPUT_NAME "${_tomba2_exe_name}")
@@ -215,6 +219,7 @@ psxrecomp_add_runtime_target(psx-runtime-ita
     DEFAULT_GAME_CONFIG_PATH "${TOMBA2_ITA_RUNTIME_CONFIG}"
     LAUNCHER_BOXART "${CMAKE_SOURCE_DIR}/recomp/launcher/boxart.tga"
 )
+target_link_libraries(psx-runtime-ita PRIVATE recomp-compression::core)
 
 set_target_properties(psx-runtime-ita PROPERTIES OUTPUT_NAME
     "${_tomba2_ita_exe_name}")

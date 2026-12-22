@@ -4,3 +4,6 @@
 [submodule "psxrecomp"]
 	path = psxrecomp
 	url = https://github.com/RetroPortingToolKit/psxrecomp.git
+[submodule "deps/recomp-compression-core"]
+	path = deps/recomp-compression-core
+	url = https://github.com/RetroPortingToolKit/recomp-compression-core.git
