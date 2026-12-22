@@ -16,7 +16,9 @@ the same toolchain that powers TombaRecomp, ApeEscapeRecomp and MegaManX6Recomp.
 ## Status
 
 Windows and Linux preview builds support the US disc (SCUS-94454) and Italian PAL disc
-(SCES-02686). Both include native code prepared from all 22 original area files,
+(SCES-02686). Experimental macOS build presets target arm64 and x86_64; macOS
+release packaging and gameplay validation are not yet available. Both supported
+release platforms include native code prepared from all 22 original area files,
 plus shared overlays, before gameplay. The owner accepted performance in water
 temple and Kujara Ranch. Full native coverage and a full playthrough remain
 unproven; interpreter and runtime-compilation fallback remain available.
@@ -69,6 +71,60 @@ cmake --build build-master --target psx-runtime -j 16
 SDL3 is the default host backend. To build the explicit SDL2 compatibility
 fallback, add `-DPSX_SDL_BACKEND=SDL2` to the configure command above. CMake
 prints the selected backend and never silently changes it.
+
+### macOS (experimental)
+
+The architecture-specific presets build native Apple Silicon (`arm64`) and
+Intel (`x86_64`) runtimes with Apple Clang, SDL3, and a macOS 11 deployment
+target. Install Xcode Command Line Tools, CMake 3.20+, Ninja, and Python 3.11+
+(`brew install cmake ninja python`). Initialize the submodules and provide the
+local disc tracks and extracted boot EXE at the paths specified in `game.toml`.
+Build the host-native recompiler and regenerate the local game sources:
+
+```sh
+git submodule update --init --recursive
+cmake -S psxrecomp-v4/recompiler -B psxrecomp-v4/recompiler/build -G Ninja \
+  -DCMAKE_BUILD_TYPE=Release
+cmake --build psxrecomp-v4/recompiler/build --target psxrecomp-game
+PSX_CPS=1 ./psxrecomp-v4/recompiler/build/psxrecomp-game --config game.toml
+```
+
+Then configure and build either runtime architecture:
+
+```sh
+cmake --preset macos-arm64
+cmake --build --preset macos-arm64 --target psx-runtime
+
+cmake --preset macos-x86_64
+cmake --build --preset macos-x86_64 --target psx-runtime
+```
+
+Each macOS target generates its own build-local runtime TOML. It preserves the
+source profile's gameplay settings and uses the native Python interpreter,
+recompiler, and Apple Clang for overlay compilation. The runtime supplies the
+active capture/cache paths and target architecture, including Intel builds run
+under Rosetta. The generated config also matches the linked game's CPS mode.
+Shared Windows/Linux profiles are not modified; the optional Windows coverage
+vault merge is not run by this macOS development configuration. Generated
+configs contain absolute development paths; rebuild them after moving the
+checkout rather than distributing them as release configurations.
+
+Launch the executable without `--game game.toml`, which would explicitly select
+the original Windows-oriented development command:
+
+```sh
+./build-macos-arm64/Tomba2Recomp
+```
+
+Select the complete `.cue` in the launcher, not an individual Track 1 `.bin`.
+Every track referenced by the CUE must be present, including Track 2 audio.
+If CMake finds an older Python, configure with
+`-DPython3_EXECUTABLE="$(brew --prefix)/bin/python3"`.
+
+These are separate native builds, not a universal binary or a packaged `.app`.
+This initial build setup does not add a Metal renderer; the runtime's current
+game renderer is OpenGL. Metal support and macOS release packaging remain
+separate work.
 
 The boot EXE is a small loader; the bulk of the game streams from disc as code
 overlays at runtime (same architecture as Tomba! 1).
