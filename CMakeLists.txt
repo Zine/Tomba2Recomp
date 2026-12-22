@@ -1,10 +1,5 @@
 cmake_minimum_required(VERSION 3.20)
 project(Tomba2Recomp C CXX)
-<<<<<<< HEAD
-set(PSXRECOMP_ROOT "${CMAKE_CURRENT_SOURCE_DIR}/psxrecomp" CACHE PATH "Shared PSX engine")
-include("${PSXRECOMP_ROOT}/cmake/PsxTitle.cmake")
-psxrecomp_add_title()
-=======
 include(CTest)
 
 set(CMAKE_C_STANDARD 99)
@@ -236,4 +231,3 @@ recomp_target_launcher_language(psx-runtime-ita it)
 # mods/preloaded_ita to the framework, which wipes mods/bundled and stages
 # exactly the Italian catalog for this target. The US packages that the old
 # hand-written rm -rf list stripped can no longer be present at all.)
->>>>>>> 8092519 (Add experimental macOS build presets and runtime config)
