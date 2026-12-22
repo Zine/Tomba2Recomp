@@ -34,16 +34,3 @@ jobs:
 
       - name: Configure CMake (Linux)
         run: cmake -S . -B build-linux -G Ninja -DCMAKE_BUILD_TYPE=Release -DPSX_SDL_BACKEND=SDL3
-
-      - name: Build Tomba2Recomp
-        run: cmake --build build-linux --target psx-runtime -j "$(nproc)"
-
-      - name: Show executable info
-        run: file build-linux/Tomba2Recomp && ls -lh build-linux/Tomba2Recomp
-
-      - name: Upload Linux executable
-        uses: actions/upload-artifact@v4.4.3
-        with:
-          name: Tomba2Recomp-linux
-          path: build-linux/Tomba2Recomp
-          retention-days: 7

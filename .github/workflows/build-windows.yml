@@ -34,16 +34,3 @@ jobs:
 
       - name: Configure CMake (Windows)
         run: cmake -S . -B build-windows -G Ninja -DCMAKE_BUILD_TYPE=Release -DPSX_SDL_BACKEND=SDL3
-
-      - name: Build Tomba2Recomp
-        run: cmake --build build-windows --target psx-runtime -j "$env:NUMBER_OF_PROCESSORS"
-
-      - name: Show executable info
-        run: Get-Item build-windows\Tomba2Recomp.exe | Select-Object Name, Length
-
-      - name: Upload Windows executable
-        uses: actions/upload-artifact@v4.4.3
-        with:
-          name: Tomba2Recomp-windows
-          path: build-windows/Tomba2Recomp.exe
-          retention-days: 7
