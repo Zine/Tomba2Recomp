@@ -29,6 +29,8 @@ jobs:
 
       - name: Install Rust toolchain
         uses: dtolnay/rust-toolchain@v1
+        with:
+          toolchain: stable
 
       - name: Configure CMake (macOS arm64)
         run: cmake --preset macos-arm64
