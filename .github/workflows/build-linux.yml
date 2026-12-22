@@ -21,6 +21,9 @@ jobs:
         with:
           node-version: '24'
 
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@v1
+
       - name: Install build dependencies
         run: |
           sudo apt-get update

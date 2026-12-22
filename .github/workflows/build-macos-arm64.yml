@@ -27,7 +27,7 @@ jobs:
           brew link --overwrite ninja cmake python@3.11
 
       - name: Install Rust toolchain
-        uses: actions-rust-lang/setup-rust-toolchain@v1
+        uses: dtolnay/rust-toolchain@v1
 
       - name: Configure CMake (macOS arm64)
         run: cmake --preset macos-arm64
