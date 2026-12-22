@@ -12,7 +12,7 @@ jobs:
     runs-on: macos-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v4.2.2
         with:
           submodules: recursive
           fetch-depth: 0
@@ -29,7 +29,7 @@ jobs:
         run: cmake --build --preset macos-arm64 --target psx-runtime -j "$(sysctl -n hw.ncpu)"
 
       - name: Upload macOS arm64 artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v4.4.3
         with:
           name: tomba2-macos-arm64
           path: build-macos-arm64/Tomba2Recomp
@@ -39,7 +39,7 @@ jobs:
     runs-on: windows-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v4.2.2
         with:
           submodules: recursive
           fetch-depth: 0
@@ -56,7 +56,7 @@ jobs:
         run: cmake --build build-windows --target psx-runtime -j "$env:NUMBER_OF_PROCESSORS"
 
       - name: Upload Windows artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v4.4.3
         with:
           name: tomba2-windows
           path: build-windows/Tomba2Recomp.exe
@@ -66,7 +66,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v4.2.2
         with:
           submodules: recursive
           fetch-depth: 0
@@ -83,7 +83,7 @@ jobs:
         run: cmake --build build-linux --target psx-runtime -j "$(nproc)"
 
       - name: Upload Linux artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v4.4.3
         with:
           name: tomba2-linux
           path: build-linux/Tomba2Recomp
@@ -94,14 +94,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v4.2.2
 
       - name: Download artifacts
         run: |
           mkdir -p dist/macos dist/windows dist/linux
-          actions/download-artifact@v4 --name tomba2-macos-arm64 --path dist/macos
-          actions/download-artifact@v4 --name tomba2-windows --path dist/windows
-          actions/download-artifact@v4 --name tomba2-linux --path dist/linux
+          actions/download-artifact@v4.4.3 --name tomba2-macos-arm64 --path dist/macos
+          actions/download-artifact@v4.4.3 --name tomba2-windows --path dist/windows
+          actions/download-artifact@v4.4.3 --name tomba2-linux --path dist/linux
 
       - name: Rename assets for release
         run: |

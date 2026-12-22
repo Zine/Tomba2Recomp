@@ -11,7 +11,7 @@ jobs:
     runs-on: macos-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v4.2.2
         with:
           submodules: recursive
           fetch-depth: 0
@@ -31,7 +31,7 @@ jobs:
         run: file build-macos-arm64/Tomba2Recomp && ls -lh build-macos-arm64/Tomba2Recomp
 
       - name: Upload macOS arm64 executable
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v4.4.3
         with:
           name: Tomba2Recomp-macos-arm64
           path: build-macos-arm64/Tomba2Recomp
